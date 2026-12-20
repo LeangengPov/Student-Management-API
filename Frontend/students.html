@@ -15,32 +15,24 @@
 
         <!-- Sidebar -->
         <aside class="sidebar">
-
-            <div class="logo">
-                <h2>SMS</h2>
-                <p>Student Management</p>
-            </div>
-
-            <ul class="menu">
-                <li>
-                    <a href="index.html">Dashboard</a>
-                </li>
-                <li class="active">
-                    <a href="students.html">Students</a>
-                </li>
-                <li>Teachers</li>
-                <li>Courses</li>
-                <li>Classes</li>
-                <li>Enrollments</li>
-                <li>Attendance</li>
-            </ul>
-
-            <div class="sidebar-footer">
-                <p>Student Management System</p>
-                <p>Version 1.0</p>
-            </div>
-
-        </aside>
+    <div class="logo">
+        <h2>SMS</h2>
+        <p>Student Management</p>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Dashboard</a></li>
+        <li class="active"><a href="students.html">Students</a></li>
+        <li><a href="teachers.html">Teachers</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="enrollments.html">Enrollments</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <p>Student Management System</p>
+        <p>Version 1.0</p>
+    </div>
+</aside>
 
         <!-- Main Content -->
         <main class="main-content">
@@ -63,13 +55,7 @@
             <section class="recent-students">
                 <h2>Students List</h2>
 <div class="search-box">
-    <input
-        type="text"
-        id="searchStudent"
-        placeholder="Search by Student Code or Name..."
-    >
-</div>
-<div class="filter-box">
+    <div class="filter-box">
     <select id="filterGender">
         <option value="">All Genders</option>
         <option value="Male">Male</option>
@@ -77,6 +63,14 @@
         <option value="Other">Other</option>
     </select>
 </div>
+    
+    <input
+        type="text"
+        id="searchStudent"
+        placeholder="Search by Student Code or Name..."
+    >
+</div>
+
                 <button id="addStudentBtn">
                     + Add Student   
                 </button>
@@ -160,3 +154,4 @@
 
 </body>
 </html>
+

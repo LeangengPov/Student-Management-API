@@ -9,33 +9,37 @@
 </head>
 <body>
 
-<div class="container">
+<div class="dashboard">
 
     <aside class="sidebar">
+    <div class="logo">
         <h2>SMS</h2>
-        <ul class="menu">
-            <li><a href="index.html">Dashboard</a></li>
-            <li><a href="students.html">Students</a></li>
-            <li><a href="teachers.html">Teachers</a></li>
-            <li class="active"><a href="courses.html">Courses</a></li>
-            <li><a href="classes.html">Classes</a></li>
-            <li><a href="enrollments.html">Enrollments</a></li>
-            <li><a href="attendance.html">Attendance</a></li>
-        </ul>
-    </aside>
+        <p>Student Management</p>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="teachers.html">Teachers</a></li>
+        <li class="active"><a href="courses.html">Courses</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="enrollments.html">Enrollments</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <p>Student Management System</p>
+        <p>Version 1.0</p>
+    </div>
+</aside>
 
     <main class="main-content">
 
-        <header class="navbar">
-            <h2>Courses Management</h2>
-        </header>
+        
+<header class="navbar"><h2>Courses Management</h2><div class="user-info"><span>Admin</span></div></header>
 
         <section class="recent-students">
             <h2>Courses List</h2>
 
-            <button type="button" id="addCourseBtn">
-                + Add Course
-            </button>
+        
 
             <div class="search-box">
                 <input
@@ -43,6 +47,11 @@
                     id="searchCourse"
                     placeholder="Search Course..."
                 >
+
+                <button type="button" id="addCourseBtn">
+                + Add Course
+                </button>
+
             </div>
 
             <table>

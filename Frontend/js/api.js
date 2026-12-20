@@ -34,6 +34,52 @@
 // }
 
 
+// const API_URL = "http://localhost:3000/api";
+
+// async function apiRequest(endpoint, options = {}) {
+//     const token = localStorage.getItem("token");
+
+//     const headers = {
+//         "Content-Type": "application/json",
+//         ...options.headers
+//     };
+
+//     if (token) {
+//         headers.Authorization = `Bearer ${token}`;
+//     }
+
+//     try {
+//         const response = await fetch(`${API_URL}${endpoint}`, {
+//             ...options,
+//             headers
+//         });
+
+//         const result = await response.json();
+
+//         if (!response.ok) {
+//             throw new Error(
+//                 result.message || `HTTP Error: ${response.status}`
+//             );
+//         }
+
+//         return result;
+
+//     } catch (error) {
+//         console.error("API Error:", error);
+//         throw error;
+//     }
+// }
+
+
+
+
+
+
+
+
+
+
+
 const API_URL = "http://localhost:3000/api";
 
 async function apiRequest(endpoint, options = {}) {
@@ -69,3 +115,4 @@ async function apiRequest(endpoint, options = {}) {
         throw error;
     }
 }
+
