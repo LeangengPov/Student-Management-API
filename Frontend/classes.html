@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes Management</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>SMS</h2>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="courses.html">Courses</a>
+            <a href="classes.html" class="active">Classes</a>
+            <a href="enrollments.html">Enrollments</a>
+            <a href="attendance.html">Attendance</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Classes Management</h1>
+
+        <div class="table-header">
+            <input
+                type="text"
+                id="searchClass"
+                placeholder="Search Class..."
+            >
+
+            <button id="addClassBtn">
+                + Add New Class
+            </button>
+        </div>
+
+        <div id="classFormContainer" style="display:none;">
+
+            <h2 id="classFormTitle">Add New Class</h2>
+
+            <form id="classForm">
+
+                <label>Class Name</label>
+                <input type="text" id="className" required>
+
+                <label>Teacher</label>
+                <!-- <select id="classTeacher" required>
+                    <option value="">Select Teacher</option>
+                </select> -->
+                <select id="classTeacher">
+    <option value="">Select Teacher (Optional)</option>
+</select>
+
+                <label>Course</label>
+                <!-- <select id="classCourse" required>
+                    <option value="">Select Course</option>
+                </select> -->
+                <select id="classCourse">
+    <option value="">Select Course (Optional)</option>
+</select>
+
+                <label>Room</label>
+                <input type="text" id="classRoom">
+
+                <button type="submit" id="saveClassBtn">
+                    Save Class
+                </button>
+
+                <button type="button" id="cancelClassBtn">
+                    Cancel
+                </button>
+
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Class Name</th>
+                    <th>Teacher</th>
+                    <th>Course</th>
+                    <th>Room</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="classesTable">
+            </tbody>
+        </table>
+
+    </main>
+</div>
+
+<script src="./js/api.js"></script>
+<script src="./js/classes.js"></script>
+
+</body>
+</html>

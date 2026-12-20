@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>SMS</h2>
+            <p>Student Management</p>
+        </div>
+
+        <ul class="menu">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li class="active"><a href="teachers.html">Teachers</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="enrollments.html">Enrollments</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>Student Management System</p>
+            <p>Version 1.0</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Navbar -->
+        <header class="navbar">
+            <h2>Teachers Management</h2>
+            <div class="user-info">
+                <span>Admin</span>
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <h1>Teachers List</h1>
+            <p>Manage all teachers information.</p>
+        </section>
+
+        <!-- Teachers Table -->
+        <section class="recent-students">
+
+            <h2>Teachers List</h2>
+
+            <button id="addTeacherBtn" type="button">
+                + Add Teacher
+            </button>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchTeacher"
+                    placeholder="Search Teacher..."
+                >
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Gender</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teachersTable"></tbody>
+            </table>
+
+        </section>
+
+        <!-- Add / Edit Teacher Form -->
+        <div id="teacherFormContainer" style="display: none;">
+
+            <h3 id="teacherFormTitle">Add New Teacher</h3>
+
+            <form id="teacherForm">
+
+                <label>First Name</label>
+                <input type="text" id="teacherFirstName" required>
+
+                <label>Last Name</label>
+                <input type="text" id="teacherLastName" required>
+
+                <label>Gender</label>
+                <select id="teacherGender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Email</label>
+                <input type="email" id="teacherEmail">
+
+                <label>Phone</label>
+                <input type="text" id="teacherPhone">
+
+                <label>Address</label>
+                <input type="text" id="teacherAddress">
+
+                <br><br>
+
+                <button type="submit" id="saveTeacherBtn">
+                    Save Teacher
+                </button>
+
+                <button type="button" id="cancelTeacherBtn">
+                    Cancel
+                </button>
+
+            </form>
+        </div>
+
+    </main>
+</div>
+
+<script src="./js/api.js"></script>
+<script src="./js/teachers.js"></script>
+
+</body>
+</html>

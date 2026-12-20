@@ -23,6 +23,10 @@ const teacherRoutes = require('./routes/teacherRoutes');
 
 
 
+const adminRoutes = require('./routes/adminRoutes');
+
+
+
 
 // Main Route
 app.get('/', (req, res) => {
@@ -40,6 +44,7 @@ app.use('/api/courses', courseRoutes);
 app.use('/api/enrollments', enrollmentRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/teachers', teacherRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Server Port
 const PORT = process.env.PORT || 3000;

@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>SMS</h2>
+                <p>Student Management</p>
+            </div>
+
+            <ul class="menu">
+    <li class="active">
+        <a href="index.html">Dashboard</a>
+    </li>
+
+    <li>
+        <a href="students.html">Students</a>
+    </li>
+
+    <li>
+        <a href="teachers.html">Teachers</a>
+    </li>
+
+    <li>
+        <a href="courses.html">Courses</a>
+    </li>
+
+    <li>
+        <a href="classes.html">Classes</a>
+    </li>
+
+    <li>
+        <a href="enrollments.html">Enrollments</a>
+    </li>
+
+    <li>
+        <a href="attendance.html">Attendance</a>
+    </li>
+    
+</ul>
+
+            <div class="sidebar-footer">
+                <p>Student Management System</p>
+                <p>Version 1.0</p>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Navbar -->
+            <header class="navbar">
+                <h2>Dashboard</h2>
+
+                <div class="user-info">
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <!-- Welcome -->
+            <section class="welcome">
+                <h1>Welcome Back, Admin!</h1>
+                <p>Here is your student management overview.</p>
+            </section>
+
+            <!-- Statistics Cards -->
+            <section class="stats">
+
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <h1 id="totalStudents">0</h1>
+                    <p>Registered students</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Teachers</h3>
+                    <h1 id="totalTeachers">0</h1>
+                    <p>Active teachers</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Courses</h3>
+                    <h1 id="totalCourses">0</h1>
+                    <p>Available courses</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Classes</h3>
+                    <h1 id="totalClasses">0</h1>
+                    <p>Active classes</p>
+                </div>
+
+            </section>
+
+             <!-- Recent Students -->
+<section class="recent-students">
+
+    <h2>Recent Students</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Code</th>
+                <th>Student Name</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+
+        <tbody id="recentStudents">
+            <!-- Data from API -->
+        </tbody>
+    </table>
+        </main>
+
+    </div>
+    <!-- <script src="./js/api.js"></script>
+    <script>
+    // Check Login
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.replace("login.html");
+    }
+</script>
+    <script src="./script.js"></script> -->
+
+
+<script src="./js/api.js"></script>
+
+<script>
+    // Check Admin Authentication
+    async function checkAdminAccess() {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        try {
+            const result = await apiRequest("/auth/me");
+
+            if (!result.success || result.data?.role !== "admin") {
+                localStorage.removeItem("token");
+                window.location.replace("login.html");
+                return;
+            }
+
+            // Admin Verified
+           console.log("Admin Access Granted:", result.data);
+
+            // Load Dashboard JavaScript
+            const script = document.createElement("script");
+            script.src = "./script.js";
+            document.body.appendChild(script);
+
+        } catch (error) {
+            console.error("Authentication Error:", error);
+
+            localStorage.removeItem("token");
+            window.location.replace("login.html");
+        }
+    }
+
+    checkAdminAccess();
+</script>
+
+
+
+
+
+
+
+</body>
+</html>

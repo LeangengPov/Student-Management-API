@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Admin Dashboard</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <h2>SMS Admin</h2>
+
+            <ul>
+                <li><a href="admin.html">Dashboard</a></li>
+                <li><a href="students.html">Students</a></li>
+                <li><a href="teachers.html">Teachers</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="classes.html">Classes</a></li>
+                <li><a href="enrollments.html">Enrollments</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+            </ul>
+
+            <button id="adminLogout">Logout</button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <h1>Super Admin Dashboard</h1>
+                <p>Welcome to Student Management System</p>
+            </header>
+
+            <!-- Statistics -->
+            <section class="admin-stats">
+
+                <div class="stat-card">
+                    <h3>Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Teachers</h3>
+                    <p id="totalTeachers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Courses</h3>
+                    <p id="totalCourses">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Classes</h3>
+                    <p id="totalClasses">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Enrollments</h3>
+                    <p id="totalEnrollments">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Attendance</h3>
+                    <p id="totalAttendance">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script src="./js/api.js"></script>
+<script src="./js/admin.js"></script>
+
+</body>
+</html>

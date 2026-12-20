@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollments Management</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>SMS</h2>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="courses.html">Courses</a>
+            <a href="classes.html">Classes</a>
+            <a href="enrollments.html" class="active">Enrollments</a>
+            <a href="attendance.html">Attendance</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <h1>Enrollments Management</h1>
+
+        <!-- Search and Add Button -->
+        <div class="table-header">
+
+            <input
+                type="text"
+                id="searchEnrollment"
+                placeholder="Search Enrollment..."
+            >
+
+            <button id="addEnrollmentBtn">
+                + Add New Enrollment
+            </button>
+
+        </div>
+
+        <!-- Enrollment Form -->
+        <div id="enrollmentFormContainer" style="display:none;">
+
+            <h2 id="enrollmentFormTitle">Add New Enrollment</h2>
+
+            <form id="enrollmentForm">
+
+                <label>Student</label>
+
+                <select id="enrollmentStudent" required>
+                    <option value="">Select Student</option>
+                </select>
+
+                <label>Class</label>
+
+                <select id="enrollmentClass" required>
+                    <option value="">Select Class</option>
+                </select>
+
+                <label>Enrollment Date</label>
+
+                <input
+                    type="date"
+                    id="enrollmentDate"
+                    required
+                >
+
+                <label>Status</label>
+
+                <select id="enrollmentStatus" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <button type="submit" id="saveEnrollmentBtn">
+                    Save Enrollment
+                </button>
+
+                <button type="button" id="cancelEnrollmentBtn">
+                    Cancel
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Enrollment Table -->
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Class Name</th>
+                    <th>Enrollment Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="enrollmentsTable">
+            </tbody>
+
+        </table>
+
+    </main>
+
+</div>
+
+<script src="./js/api.js"></script>
+<script src="./js/enrollments.js"></script>
+
+</body>
+</html>

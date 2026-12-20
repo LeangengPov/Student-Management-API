@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>SMS</h2>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="courses.html">Courses</a>
+            <a href="classes.html">Classes</a>
+            <a href="enrollments.html">Enrollments</a>
+            <a href="attendance.html" class="active">Attendance</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <h1>Attendance Management</h1>
+
+        <!-- Search and Add Button -->
+        <div class="table-header">
+
+            <input
+                type="text"
+                id="searchAttendance"
+                placeholder="Search Attendance..."
+            >
+<!-- Filter by Date -->
+<input
+    type="date"
+    id="filterAttendanceDate"
+>
+
+<!-- Filter by Status -->
+<select id="filterAttendanceStatus">
+    <option value="">All Status</option>
+    <option value="Present">Present</option>
+    <option value="Absent">Absent</option>
+    <option value="Late">Late</option>
+    <option value="Permission">Permission</option>
+</select>
+<button type="button" id="resetAttendanceFilter">
+    Reset 
+</button>
+            <button id="addAttendanceBtn">
+                + Add Attendance
+            </button>
+
+        </div>
+
+        <!-- Attendance Form -->
+        <div id="attendanceFormContainer" style="display:none;">
+
+            <h2 id="attendanceFormTitle">
+                Add New Attendance
+            </h2>
+
+            <form id="attendanceForm">
+
+                <label>Enrollment</label>
+                <select id="attendanceEnrollment" required>
+                    <option value="">Select Enrollment</option>
+                </select>
+
+                <label>Attendance Date</label>
+                <input
+                    type="date"
+                    id="attendanceDate"
+                    required
+                >
+
+                <label>Status</label>
+                <select id="attendanceStatus" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                    <option value="Permission">Permission</option>
+                </select>
+
+                <label>Remarks</label>
+                <textarea
+                    id="attendanceRemarks"
+                    placeholder="Enter remarks..."
+                ></textarea>
+
+                <button type="submit" id="saveAttendanceBtn">
+                    Save Attendance
+                </button>
+
+                <button type="button" id="cancelAttendanceBtn">
+                    Cancel
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Attendance Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Enrollment</th>
+                    <th>Attendance Date</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceTable">
+            </tbody>
+        </table>
+
+    </main>
+
+</div>
+
+<script src="./js/api.js"></script>
+<script src="./js/attendance.js"></script>
+
+</body>
+</html>
